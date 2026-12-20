@@ -27,3 +27,23 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   callback = set_gitsigns_colors,
   desc = "Gitsigns colors",
 })
+
+-- The vscode theme colors neo-tree's "dotfile" group blue, and neo-tree reuses it for
+-- gitignored/hidden items, so ignored files (build/, .cache, *.log, …) look highlighted.
+-- Dim them grey like VS Code does (#8C8C8C), and drop the background on dimmed text.
+local function fix_vscode_neotree_colors()
+  if vim.g.colors_name ~= "vscode" then
+    return
+  end
+  local dim = { fg = "#8C8C8C" }
+  vim.api.nvim_set_hl(0, "NeoTreeDotfile", dim)
+  vim.api.nvim_set_hl(0, "NeoTreeGitIgnored", dim)
+  vim.api.nvim_set_hl(0, "NeoTreeHiddenByName", dim)
+  vim.api.nvim_set_hl(0, "NeoTreeDimText", { fg = "#6B6B6B" })
+end
+fix_vscode_neotree_colors()
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = group,
+  callback = fix_vscode_neotree_colors,
+  desc = "Neo-tree colors for the vscode theme",
+})

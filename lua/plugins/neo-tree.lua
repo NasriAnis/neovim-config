@@ -22,6 +22,8 @@ return {
       },
     },
     filesystem = {
+      -- still jump to the current file, but don't collapse folders that were opened
+      follow_current_file = { enabled = true, leave_dirs_open = true },
       filtered_items = {
         hide_dotfiles = false,
         hide_gitignored = false, -- shown, but dimmed
