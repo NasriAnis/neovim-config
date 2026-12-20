@@ -60,7 +60,7 @@ Single file instead: `:%s/old/new/gc` (`c` asks for each match).
 
 `<Space>e` (project root) / `<Space>E` (cwd) toggles the file tree on the left. It follows the file you're editing.
 
-When you open a folder (`nvim .` or `nvim ~/project`), the tree opens for that folder (neo-tree's default behavior).
+When you open a folder (`nvim .` or `nvim ~/project`), the tree opens **full screen**. Opening a file replaces it with the file; after that `<Space>e` gives you the normal sidebar. The buffer tabs at the top only appear once a file is open.
 
 - File names are colored by git status, with a letter on the right: `M` modified, `U` untracked, `A` added, `D` deleted, `R` renamed, `!` conflict.
 - Errors and warnings show as icons next to the file.

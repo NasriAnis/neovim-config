@@ -15,7 +15,7 @@ lua/util/colorscheme.lua    saves and restores the last colorscheme
 lua/plugins/                one file per plugin (or group); every file here is loaded
   auto_save.lua             auto-save on InsertLeave / BufLeave / FocusLost
   blink.lua                 completion keys (Tab / S-Tab / Enter)
-  bufferline.lua            always show the buffer tabs
+  bufferline.lua            buffer tabs: shown once a file is open, hidden on the dashboard / folder view
   colorscheme.lua           installed themes + default (vscode)
   git.lua                   Neogit, Diffview, gitsigns blame
   lsp-config.lua            LSP options: diagnostics, inlay hints, extra servers

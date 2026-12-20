@@ -22,6 +22,9 @@ return {
       },
     },
     filesystem = {
+      -- `nvim <folder>`: the tree takes the whole window; opening a file replaces it
+      -- (no blank buffer left behind). <leader>e opens it as a sidebar as usual.
+      hijack_netrw_behavior = "open_current",
       -- still jump to the current file, but don't collapse folders that were opened
       follow_current_file = { enabled = true, leave_dirs_open = true },
       filtered_items = {
