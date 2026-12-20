@@ -16,6 +16,5 @@ return {
       { open = "[", close = "]" },
       { open = "{", close = "}" },
     },
-    exclude = {},
   },
 }

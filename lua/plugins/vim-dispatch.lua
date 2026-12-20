@@ -1,1 +1,4 @@
-return { "tpope/vim-dispatch" }
+return {
+  "tpope/vim-dispatch",
+  cmd = { "Dispatch", "Make", "Focus", "Start" },
+}

@@ -3,12 +3,10 @@ return {
   opts = {
     picker = {
       sources = {
-        explorer = {
-          hidden = true, -- show dotfiles
-          ignored = true, -- show gitignored files
-        },
-        files = { hidden = true, ignored = true },
-        grep = { hidden = true, ignored = true },
+        -- searches show dotfiles but respect .gitignore;
+        -- inside the picker: <a-h> toggles hidden, <a-i> toggles ignored
+        files = { hidden = true },
+        grep = { hidden = true },
       },
     },
   },

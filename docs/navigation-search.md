@@ -1,0 +1,161 @@
+# Navigation & search
+
+Pickers come from **snacks.nvim**. Every list below opens the same kind of fuzzy finder, so the picker keys at the bottom work everywhere.
+
+> "Root dir" means the project root (detected from LSP or `.git`). The uppercase variants (`<Space>fF`, `<Space>sG`, …) use the **current working directory** instead.
+
+## Finding files
+
+| Key | Action |
+|---|---|
+| `<Space><Space>` / `<Space>ff` | Find files (root) |
+| `<Space>fF` | Find files (cwd) |
+| `<Space>fg` | Git-tracked files only |
+| `<Space>fr` / `<Space>fR` | Recent files (everywhere / this project) |
+| `<Space>,` / `<Space>fb` | Open buffers |
+| `<Space>fc` | Files in this Neovim config |
+| `<Space>fp` | Projects (recently used directories) |
+| `<Space>fn` | New empty file |
+
+Dotfiles **are** shown. Files ignored by `.gitignore` (`node_modules`, `target/`, …) are **not**. Press `Alt-i` inside the picker to include them for this search.
+
+## Searching text
+
+| Key | Action |
+|---|---|
+| `<Space>/` / `<Space>sg` | Live grep in project (root) |
+| `<Space>sG` | Live grep (cwd) |
+| `<Space>sw` / `<Space>sW` | Grep the word under the cursor or the visual selection |
+| `<Space>sb` | Fuzzy search lines in the current buffer |
+| `<Space>sB` | Grep in open buffers |
+| `<Space>sR` | **Resume** the last picker exactly where you left it |
+| `<Space>st` / `<Space>sT` | TODO / FIXME comments |
+| `]t` / `[t` | Next / previous TODO comment |
+
+### Project-wide search & replace (grug-far)
+
+`<Space>sr` opens a search & replace buffer (in visual mode, the selection is prefilled).
+
+1. Type the search term on the first line, the replacement on the second. Results update live.
+2. Optional: fill in the files filter (e.g. `*.rs` or `src/**`) and flags (e.g. `--fixed-strings`, `-i`).
+3. Look through the results. You can edit or delete result lines to exclude them.
+4. Replace everything with `<localleader>r` (that is `\r`). Press `g?` for all keys.
+
+Single file instead: `:%s/old/new/gc` (`c` asks for each match).
+
+## Jumping around (flash)
+
+| Key | Action |
+|---|---|
+| `s` + 2 chars | Labels appear on matches; press the label to jump there. Works in visual and operator mode (`ds`, `ys`, …) |
+| `S` | Select a treesitter node (function, block, argument…) by label |
+| `Ctrl-Space` | Expand the selection to the next syntax node; `Backspace` shrinks it |
+| `r` (after an operator) | "Remote" action, e.g. `yr` + jump + motion yanks something without moving |
+| `f` / `t` / `F` / `T` | Enhanced: press `f` again to go to the next match |
+| `/` then `Ctrl-s` | Toggle flash labels during a normal search |
+| `Ctrl-o` / `Ctrl-i` | Jump back / forward (jumplist). `<Space>sj` lists jumps |
+| `<Space>sm` | Marks |
+
+## File explorer (neo-tree)
+
+`<Space>e` (project root) / `<Space>E` (cwd) toggles the file tree on the left. It follows the file you're editing.
+
+When you open a folder (`nvim .` or `nvim ~/project`), the tree opens for that folder (neo-tree's default behavior).
+
+- File names are colored by git status, with a letter on the right: `M` modified, `U` untracked, `A` added, `D` deleted, `R` renamed, `!` conflict.
+- Errors and warnings show as icons next to the file.
+- Dotfiles are shown. Gitignored files are shown but dimmed. `.git` is hidden (`H` shows it).
+
+`<Space>ge` opens a tree of only the **changed files**. `<Space>be` opens a tree of the **open buffers**.
+
+| Key in the tree | Action |
+|---|---|
+| `Enter` / `l` | Open the file, or expand/collapse the folder |
+| `h` / `C` | Collapse the folder |
+| `z` | Collapse everything |
+| `s` / `S` / `t` | Open in vertical split / horizontal split / new tab |
+| `P` | Toggle the preview of the file under the cursor |
+| `a` | New file. End the name with `/` to make a folder; `a/b/c.txt` creates the folders too |
+| `A` | New folder |
+| `r` | Rename |
+| `d` | Delete |
+| `y` / `x` / `p` | Copy / cut / paste files |
+| `c` / `m` | Copy / move to a path you type |
+| `Y` | Copy the file's path to the system clipboard |
+| `O` | Open with the system app |
+| `/` | Fuzzy-find a file in the tree |
+| `H` | Show/hide hidden items |
+| `]g` / `[g` | Next / previous file with git changes |
+| `.` / `Backspace` | Make the folder under the cursor the root / go up one level |
+| `R` | Refresh |
+| `q` | Close |
+| `?` | **Help: every key** |
+
+In the changed-files tree (`<Space>ge`): `ga` stages the file, `gu` unstages it, `gr` reverts it, `gc` commits, `gp` pushes.
+
+## Picker keys (work in every picker)
+
+| Key | Action |
+|---|---|
+| `Ctrl-j` / `Ctrl-k` (or `Ctrl-n` / `Ctrl-p`) | Move down / up |
+| `Enter` | Open |
+| `Ctrl-v` / `Ctrl-s` / `Ctrl-t` | Open in vertical split / horizontal split / new tab |
+| `Tab` / `Shift-Tab` | Multi-select |
+| `Ctrl-q` | Send results (or selection) to the quickfix list |
+| `Ctrl-f` / `Ctrl-b` | Scroll the preview |
+| `Alt-h` / `Alt-i` | Toggle hidden / ignored files |
+| `Alt-r` | Toggle regex |
+| `Alt-p` | Toggle preview |
+| `Alt-m` | Maximize |
+| `Ctrl-g` | (grep) Switch between live grep and fuzzy filtering of the current results |
+| `Esc` | Go to normal mode in the list (then `j/k`, `q` to close). `Esc` again closes |
+| `?` | Show all picker keys |
+
+**Quickfix workflow:** grep → `Ctrl-q` → `<Space>xQ` (Trouble view) or `]q` / `[q` to step through matches. You can run a command on every match: `:cdo s/foo/bar/ | update`.
+
+## Buffers (the tabs at the top)
+
+| Key | Action |
+|---|---|
+| `Shift-h` / `Shift-l` | Previous / next buffer |
+| `]B` / `[B` | Move the buffer right / left in the bar |
+| `<Space>bb` or ``<Space>` `` | Toggle between the two most recent buffers |
+| `<Space>bj` | Pick a buffer by letter |
+| `<Space>bd` | Close buffer (keeps the window layout) |
+| `<Space>bo` | Close all other buffers |
+| `<Space>bp` / `<Space>bP` | Pin buffer / close all unpinned |
+| `<Space>bl` / `<Space>br` | Close buffers to the left / right |
+
+## Windows & tabs
+
+| Key | Action |
+|---|---|
+| `<Space>\|` / `<Space>-` | Split right / below |
+| `Ctrl-h/j/k/l` | Move between windows (also works from the terminal) |
+| `Ctrl-arrows` | Resize |
+| `<Space>wd` | Close window |
+| `<Space>wm` | Zoom / unzoom the window |
+| `<Space>uz` | Zen mode |
+| `<Space><Tab><Tab>` | New tab (a tab is a separate *layout*, not a file) |
+| `<Space><Tab>]` / `<Space><Tab>[` | Next / previous tab |
+| `<Space><Tab>d` | Close tab |
+
+## Terminal
+
+| Key | Action |
+|---|---|
+| `Ctrl-/` | Toggle a floating/bottom terminal (project root) |
+| `<Space>ft` / `<Space>fT` | Terminal at root / cwd |
+| `Esc Esc` | (inside the terminal) Leave terminal mode so you can scroll or copy |
+
+## Sessions & scratch
+
+| Key | Action |
+|---|---|
+| `<Space>qs` | Restore the session for this directory (open files, splits) |
+| `<Space>ql` | Restore the last session |
+| `<Space>qS` | Pick a session |
+| `<Space>qd` | Don't save a session on exit |
+| `<Space>qq` | Quit everything |
+| `<Space>.` | Scratch buffer (persistent notes per project) |
+| `<Space>n` | Notification history |

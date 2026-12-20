@@ -23,15 +23,18 @@ function M.load()
   return nil
 end
 
---- Apply the saved colorscheme on startup, falling back silently if missing
-function M.apply_saved()
+--- Apply the saved colorscheme, or `default` if none is saved or it fails to load.
+--- Used as LazyVim's `colorscheme` option (see plugins/colorscheme.lua), so the saved
+--- theme is the *first* one applied at startup and the default never overwrites it.
+function M.apply(default)
   local name = M.load()
-  if name then
-    local ok = pcall(vim.cmd.colorscheme, name)
-    if not ok then
-      vim.notify("Saved colorscheme '" .. name .. "' not found, falling back", vim.log.levels.WARN)
+  if name and name ~= default then
+    if pcall(vim.cmd.colorscheme, name) then
+      return
     end
+    vim.notify("Saved colorscheme '" .. name .. "' not found, using " .. default, vim.log.levels.WARN)
   end
+  vim.cmd.colorscheme(default)
 end
 
 return M

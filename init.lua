@@ -1,6 +1,3 @@
 -- bootstrap lazy.nvim, LazyVim and your plugins
+-- (LazyVim loads lua/config/options.lua, autocmds.lua and keymaps.lua itself)
 require("config.lazy")
-require("config.options")
-require("config.autocmds")
-require("config.keymaps")
-require("util.colorscheme").apply_saved()

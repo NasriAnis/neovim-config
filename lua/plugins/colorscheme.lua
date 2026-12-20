@@ -1,51 +1,25 @@
+-- Themes are lazy: lazy.nvim loads one automatically on `:colorscheme <name>`
+-- (or via <leader>uC). The last one used is saved and restored at startup (util/colorscheme.lua).
 return {
-  {
-    "rose-pine/neovim",
-    name = "rose-pine",
-    lazy = false,
-    priority = 1000,
-  },
-
-  {
-    "Mofiqul/dracula.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = {
-      -- transparent_bg = true,
-      italic_comment = true,
-    },
-  },
-
-  {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    priority = 1000,
-  },
-
-  {
-    "navarasu/onedark.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = {
-      style = "darker",
-    },
-  },
-
+  { "rose-pine/neovim", name = "rose-pine" },
+  { "Mofiqul/dracula.nvim", opts = { italic_comment = true } },
+  { "catppuccin/nvim", name = "catppuccin" },
+  { "navarasu/onedark.nvim", opts = { style = "darker" } },
   {
     "Mofiqul/vscode.nvim",
-    lazy = false,
-    priority = 1000,
     opts = {
       transparent = true,
       italic_comments = true,
-      style = "dark", -- or "light"
+      style = "dark",
     },
   },
-
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "vscode",
+      -- last theme picked with <leader>uC, or "vscode" if none was saved yet
+      colorscheme = function()
+        require("util.colorscheme").apply("vscode")
+      end,
     },
   },
 }
