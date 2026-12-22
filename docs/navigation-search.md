@@ -14,6 +14,7 @@ Pickers come from **snacks.nvim**. Every list below opens the same kind of fuzzy
 | `<Space>fr` / `<Space>fR` | Recent files (everywhere / this project) |
 | `<Space>,` / `<Space>fb` | Open buffers |
 | `<Space>fc` | Files in this Neovim config |
+| `<Space>fd` / `<Space>fD` | These docs: browse the files / search their text (from any project) |
 | `<Space>fp` | Projects (recently used directories) |
 | `<Space>fn` | New empty file |
 
@@ -77,13 +78,15 @@ Pin the few files you're working on and jump straight to them. Pins are saved pe
 
 ## File explorer (neo-tree)
 
-`<Space>e` (project root) / `<Space>E` (cwd) toggles the file tree on the left. It follows the file you're editing.
+`<Space>e` (project root) / `<Space>E` (cwd) toggles the file tree on the left. It stays open and stays where you left it while you move between files.
+
+`<Space>fl` **locates the current file**: it opens the tree if needed, unfolds the folders and highlights the file. Your cursor stays in the file.
 
 When you open a folder (`nvim .` or `nvim ~/project`), the tree opens **full screen**. Opening a file replaces it with the file; after that `<Space>e` gives you the normal sidebar. The buffer tabs at the top only appear once a file is open.
 
 - File names are colored by git status, with a letter on the right: `M` modified, `U` untracked, `A` added, `D` deleted, `R` renamed, `!` conflict.
 - Errors and warnings show as icons next to the file.
-- Dotfiles are shown. Gitignored files are shown but dimmed. `.git` is hidden (`H` shows it).
+- Dotfiles are shown. Gitignored files and `.git` are hidden; `H` shows them (dimmed) and hides them again.
 
 `<Space>ge` opens a tree of only the **changed files**. `<Space>be` opens a tree of the **open buffers**.
 
@@ -103,7 +106,7 @@ When you open a folder (`nvim .` or `nvim ~/project`), the tree opens **full scr
 | `Y` | Copy the file's path to the system clipboard |
 | `O` | Open with the system app |
 | `/` | Fuzzy-find a file in the tree |
-| `H` | Show/hide hidden items |
+| `H` | Show/hide hidden items (gitignored files and `.git`) |
 | `]g` / `[g` | Next / previous file with git changes |
 | `.` / `Backspace` | Make the folder under the cursor the root / go up one level |
 | `R` | Refresh |

@@ -42,6 +42,14 @@ return {
   },
 
   {
+    "folke/snacks.nvim",
+    keys = {
+      -- in the picker: <c-a> creates a branch from the typed name, <c-x> deletes one
+      { "<leader>gc", function() Snacks.picker.git_branches() end, desc = "Checkout Branch" },
+    },
+  },
+
+  {
     "folke/which-key.nvim",
     opts = { spec = { { "<leader>gv", group = "diffview" } } },
   },

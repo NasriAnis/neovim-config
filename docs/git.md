@@ -40,6 +40,7 @@ The gutter shows added / changed / deleted lines. **Blame for the current line**
 | `<Space>gl` / `<Space>gL` | Commit log (root / cwd) |
 | `<Space>gf` | History of the current file |
 | `<Space>gb` | Commits that touched the current line |
+| `<Space>gc` | **Branches** (local): `Enter` switches, `Ctrl-a` creates one from the name you typed, `Ctrl-x` deletes |
 | `<Space>gS` | Stashes |
 | `<Space>gB` | Open the file or selection on GitHub/GitLab in the browser |
 | `<Space>gY` | Copy that URL instead |

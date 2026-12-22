@@ -10,7 +10,7 @@
 | Recent files | `<Space>fr` |
 | Switch between open files | `<Space>,` (picker), `Shift-h` / `Shift-l` (prev/next tab in the bufferline) |
 | Toggle project panel | `<Space>e` (neo-tree) |
-| Reveal current file in panel | Automatic: the tree follows the current file |
+| Reveal current file in panel | `<Space>fl` |
 | New file / rename / delete in panel | `a` / `r` / `d` in the tree (`?` lists all keys) |
 | Project search (`Ctrl-Shift-F`) | `<Space>/` |
 | Search word under cursor in project | `<Space>sw` (also works on a visual selection) |

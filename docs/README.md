@@ -22,6 +22,7 @@ These docs explain how to *use* it day to day.
 | `<Space>sk` | Search **all keymaps** by name. ("How do I stage a hunk?" → type `stage`.) |
 | `<Space>sC` | Search **all commands**. This is the closest thing to a command palette. |
 | `<Space>sh` | Search Neovim help pages. |
+| `<Space>fd` / `<Space>fD` | Browse / search **these docs** from any project. |
 | `?` inside a picker / `g?` in Diffview / `?` in Neogit | Shows the keys for that window. |
 
 ## Key groups at a glance
