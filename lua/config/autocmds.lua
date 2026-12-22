@@ -47,3 +47,29 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   callback = fix_vscode_neotree_colors,
   desc = "Neo-tree colors for the vscode theme",
 })
+
+-- Closing the last file leaves an empty [No Name] buffer. `:e` reuses it, but neo-tree opens
+-- files with `:buffer`, which kept it around as a blank tab. Drop it once it's out of view;
+-- only if it has no name, no text and no unsaved changes.
+vim.api.nvim_create_autocmd("BufHidden", {
+  group = group,
+  callback = function(ev)
+    -- scheduled: a buffer can't be deleted while it is being hidden
+    vim.schedule(function()
+      local buf = ev.buf
+      if
+        vim.api.nvim_buf_is_valid(buf)
+        and vim.bo[buf].buflisted
+        and vim.bo[buf].buftype == ""
+        and not vim.bo[buf].modified
+        and vim.api.nvim_buf_get_name(buf) == ""
+        and #vim.fn.win_findbuf(buf) == 0
+        and vim.api.nvim_buf_line_count(buf) == 1
+        and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""
+      then
+        vim.api.nvim_buf_delete(buf, {})
+      end
+    end)
+  end,
+  desc = "Remove leftover blank buffers",
+})

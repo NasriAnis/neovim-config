@@ -43,6 +43,25 @@ Dotfiles **are** shown. Files ignored by `.gitignore` (`node_modules`, `target/`
 
 Single file instead: `:%s/old/new/gc` (`c` asks for each match).
 
+## Pinned files (harpoon)
+
+Pin the few files you're working on and jump straight to them. Pins are saved per working directory.
+
+| Key | Action |
+|---|---|
+| `<Space>H` | Pin the current file |
+| `<Space>1` … `<Space>9` | Jump to pinned file 1 … 9 |
+| `<Space>h` | Show the pins. Edit the list like text: `dd` unpins, move lines to reorder. `q` closes |
+
+## Yank history (yanky)
+
+| Key | Action |
+|---|---|
+| `<Space>p` | Pick from everything you've copied; `Enter` pastes it |
+| `[y` / `]y` | Right after pasting: swap the pasted text for an older / newer yank |
+| `]p` / `[p` | Paste below / above, matching the indentation |
+| `>p` / `<p` | Paste below and indent right / left |
+
 ## Jumping around (flash)
 
 | Key | Action |

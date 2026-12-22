@@ -110,7 +110,6 @@ Turn them on in `:LazyExtras` when you need them:
 | `dap.core` | Debugger (breakpoints, step, inspect variables). Rust, Python and C++ debugging hook into it |
 | `test.core` | Run tests from the editor (neotest) |
 | `editor.outline` | A dedicated symbols outline panel |
-| `editor.harpoon2` | Pin a few files and jump to them with one key |
 | `editor.refactoring` | Extract function/variable and other refactors |
 | `util.octo` | Full GitHub PR reviews inside Neovim |
 | `lang.typescript`, `lang.go`, `lang.docker`, `lang.yaml`, … | More languages |
