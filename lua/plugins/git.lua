@@ -1,3 +1,36 @@
+-- Branch picker preview: one line per commit (hash, age, message). Snacks' own version comes
+-- out as raw wrapped text with its default diff style.
+local log_ns = vim.api.nvim_create_namespace("user_branch_log")
+
+local function branch_log(ctx)
+  local item, buf = ctx.item, ctx.preview:scratch()
+  ctx.preview:set_title(item.branch or "detached HEAD")
+  Snacks.util.wo(ctx.win, { wrap = false })
+  local cmd = { "git", "--no-pager", "log", "-n", "200", "--no-show-signature", "--color=never" }
+  vim.list_extend(cmd, { "--format=%h%x09%cr%x09%s", item.commit or "HEAD", "--" })
+  vim.system(cmd, { cwd = item.cwd or ctx.picker.opts.cwd, text = true }, function(out)
+    vim.schedule(function()
+      if not vim.api.nvim_buf_is_valid(buf) then
+        return -- moved on to another branch meanwhile
+      end
+      local lines = {}
+      for line in vim.gsplit(vim.trim(out.code == 0 and out.stdout or out.stderr), "\n") do
+        local hash, age, msg = line:match("^(%S+)\t([^\t]*)\t(.*)$")
+        if hash then
+          lines[#lines + 1] = {
+            { hash .. "  ", "SnacksPickerGitCommit" },
+            { ("%-14s  "):format(age), "SnacksPickerGitDate" },
+            { msg },
+          }
+        else
+          lines[#lines + 1] = { { line } }
+        end
+      end
+      Snacks.picker.highlight.render(buf, log_ns, lines)
+    end)
+  end)
+end
+
 return {
   {
     "NeogitOrg/neogit",
@@ -47,6 +80,7 @@ return {
       -- in the picker: <c-a> creates a branch from the typed name, <c-x> deletes one
       { "<leader>gc", function() Snacks.picker.git_branches() end, desc = "Checkout Branch" },
     },
+    opts = { picker = { sources = { git_branches = { preview = branch_log } } } },
   },
 
   {
