@@ -37,7 +37,7 @@ The function or class you're in stays pinned at the top of the window (treesitte
 
 ### Formatting & auto-save
 
-- Files are **formatted on save** (conform.nvim). Toggle with `<Space>uf` (globally) or `<Space>uF` (this buffer only).
+- Files are **formatted on save** (conform.nvim), in the background: the file is saved at once, then saved again when formatting is done. If you type before that, the result is dropped and the next save formats again. Toggle with `<Space>uf` (globally) or `<Space>uF` (this buffer only).
 - **Auto-save** is on. A file is saved 1 s after you leave insert mode, and right away when you switch buffers or the window loses focus. Saving also runs the formatter.
 - `Ctrl-s` saves by hand from any mode.
 - `:ConformInfo` shows which formatter runs for the current file.

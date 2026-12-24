@@ -4,15 +4,6 @@
 
 local group = vim.api.nvim_create_augroup("user_config", { clear = true })
 
--- Remember the last colorscheme (LazyVim restores it at startup, see plugins/colorscheme.lua)
-vim.api.nvim_create_autocmd("ColorScheme", {
-  group = group,
-  callback = function(ev)
-    require("util.colorscheme").save(ev.match)
-  end,
-  desc = "Persist colorscheme",
-})
-
 -- Custom gitsigns colors, reapplied after every colorscheme change
 local function set_gitsigns_colors()
   vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = "#89b482" })
@@ -47,6 +38,16 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   callback = fix_vscode_neotree_colors,
   desc = "Neo-tree colors for the vscode theme",
 })
+
+-- Format on save in the background. Wrapped, not called here: LazyVim installs its own hook
+-- after this file is loaded, and ours has to replace it.
+local lazyvim_format_setup = LazyVim.format.setup
+LazyVim.format.setup = function()
+  lazyvim_format_setup()
+  require("util.format").setup()
+end
+
+require("util.hover").setup() -- quick first `K`
 
 -- Closing the last file leaves an empty [No Name] buffer. `:e` reuses it, but neo-tree opens
 -- files with `:buffer`, which kept it around as a blank tab. Drop it once it's out of view;

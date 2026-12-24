@@ -10,8 +10,9 @@ lua/config/
   lazy.lua                  lazy.nvim setup (don't usually touch)
   options.lua               vim options (wrap, colorcolumn, …)
   keymaps.lua               your own keymaps
-  autocmds.lua              autocommands: remember colorscheme, gitsigns colors
-lua/util/colorscheme.lua    saves and restores the last colorscheme
+  autocmds.lua              autocommands: gitsigns colors, format on save, hover preload
+lua/util/hover.lua          preloads the K hover window
+lua/util/format.lua         formats in the background after saving
 lua/plugins/                one file per plugin (or group); every file here is loaded
   auto_save.lua             auto-save on InsertLeave / BufLeave / FocusLost
   blink.lua                 completion keys (Tab / S-Tab / Enter)
@@ -24,7 +25,8 @@ lua/plugins/                one file per plugin (or group); every file here is l
   rustaceanvim.lua          Rust preferences on top of the rust extra
   snacks.lua                picker defaults (hidden files, gitignore)
   tabout.lua                Tab out of brackets/quotes
-  vim-dispatch.lua          :Make / :Dispatch
+  terminals.lua             termdeck.nvim: terminal keys, options and status line widget
+  vim-dispatch.lua          :Make / :Dispatch and the <Space>m compile keys
 docs/                       you are here
 ```
 
@@ -70,18 +72,29 @@ Lists are **replaced**, not merged. To add to a list, use a function:
 opts = function(_, opts) table.insert(opts.ensure_installed, "zig") end
 ```
 
+### My own plugins
+`termdeck.nvim` (terminals), `themepick.nvim` (theme list) and `recompile.nvim` (`<Space>m` keys) are separate repos.
+With `dev = true`, lazy.nvim uses the copy in `~/projects`, and downloads it from GitHub when there is none. Edit and commit there; restart Neovim to see a change.
+
 ### Disable a plugin
 ```lua
 return { "folke/flash.nvim", enabled = false }
 ```
 
 ### Colorscheme
-`<Space>uC` previews and applies a theme. The choice is saved to `~/.local/share/nvim/colorscheme.txt` and restored at startup.
+`<Space>uC` opens a small theme list in the top right corner (themepick.nvim). Moving through it previews each theme, `Enter` keeps it, `Esc` goes back. The choice is saved to `~/.local/share/nvim/colorscheme.txt` and restored at startup.
 `vscode` in `lua/plugins/colorscheme.lua` is only used when nothing is saved yet (or the saved theme was removed). To add a theme, add its repo to that file.
+`monokai-ink` is a local theme: edit the palette at the top of `colors/monokai-ink.lua`.
 
 ### Auto-save / format on save
 - Turn off formatting on save: `<Space>uf`, or permanently with `vim.g.autoformat = false` in `options.lua`.
 - Turn off auto-save for a session: `:ASToggle`. Permanently: delete `lua/plugins/auto_save.lua`.
+
+### Speed
+- Animations are off: `vim.g.snacks_animate` in `options.lua`, and `scroll` in `lua/plugins/snacks.lua`.
+- Completion docs appear after 50 ms (`lua/plugins/blink.lua`); matching words highlight after 80 ms (`words` in `snacks.lua`).
+- The hover window (`K`) is preloaded while idle, so the first press is quick (`lua/util/hover.lua`).
+- To go back to formatting *before* the save, remove the `LazyVim.format.setup` wrapper in `lua/config/autocmds.lua`.
 
 ### Snippet jumps
 `Tab` is used for the completion menu and tabout, so nothing jumps between snippet placeholders. To add it, put this in `lua/plugins/blink.lua` under `keymap`:

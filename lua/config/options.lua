@@ -8,5 +8,8 @@
 -- vim.opt.softtabstop = 4
 -- vim.opt.fixeol = false
 
+-- no animations (toggle with <leader>ua)
+vim.g.snacks_animate = false
+
 vim.opt.wrap = true
 vim.opt.colorcolumn = "80"

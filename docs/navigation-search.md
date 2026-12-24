@@ -162,13 +162,42 @@ In the changed-files tree (`<Space>ge`): `ga` stages the file, `gu` unstages it,
 | `<Space><Tab>]` / `<Space><Tab>[` | Next / previous tab |
 | `<Space><Tab>d` | Close tab |
 
-## Terminal
+## Terminals
+
+Terminals open full screen, and your windows are untouched when you go back. The bar at the top lists the terminals (click one to switch): `⠋` (spinning) running, `✓` finished, `✗` failed.
+While you are in the code, a widget in the status line shows the open terminals: a number for an idle one, a spinner and the command for a running one, and `✓` / `✗` for one that ended, until you look at it. Click a terminal to go to it. Commands longer than 3 s also send a notification (a desktop one when Neovim isn't focused).
 
 | Key | Action |
 |---|---|
-| `Ctrl-/` | Toggle a floating/bottom terminal (project root) |
-| `<Space>ft` / `<Space>fT` | Terminal at root / cwd |
-| `Esc Esc` | (inside the terminal) Leave terminal mode so you can scroll or copy |
+| `Ctrl-/` or `<Space>tt` | Go to the terminals / back to the code |
+| `<Space>tn` or `<Space>ft` / `<Space>fT` | New terminal at the project root / cwd |
+| `Alt-1` … `Alt-9` | Go to that terminal, from anywhere |
+| `Alt-h` / `Alt-l` | (in a terminal) Previous / next terminal |
+| `Alt-n` | (in a terminal) New terminal |
+| `Alt-f` | (in a terminal) Switch between full screen and a panel at the bottom |
+| `<Space>tl` | List the terminals |
+| `<Space>tr` / `<Space>tx` | Rename / close the current terminal |
+| `Ctrl-h/j/k/l` | (bottom panel only) Move to another window. In full screen the shell gets them (`Ctrl-l` clears) |
+| `Esc Esc` | (in a terminal) Normal mode, to scroll or copy. `i` types again, `q` goes back to the code |
+
+### AI agents
+
+Terminals running an agent (`claude`, `opencode`, `codex`, …) get a robot icon, and the spinner follows the agent's work, not the open program:
+
+| Widget | Meaning |
+|---|---|
+| `2 󰚩` | open, waiting for your next message |
+| `2 󰚩 ⠹ claude` | thinking or working |
+| `2 󰚩 ? claude needs you` | asking a question or for permission. You get a notification right away |
+| `2 󰚩 ✓ claude` | done, until you look at it. You get a notification if it worked for 3 s or more |
+
+Agents report this themselves (OSC 7501, or an OSC 9;4 progress bar). For those that don't, output on the screen counts as work. To add an agent, add its command name to `agents` in the `opts` of `lua/plugins/terminals.lua`.
+
+Claude scrolls 3 lines per tick here instead of 1. Change `CLAUDE_CODE_SCROLL_SPEED` in `lua/plugins/terminals.lua` (1 to 20).
+
+`nvim +Term` starts Neovim in a terminal. A file opened from a full-screen terminal shows up in your code windows.
+
+`<Space>qq` asks before quitting while a command is running. Plain `:qa` doesn't: it stops the command.
 
 ## Sessions & scratch
 

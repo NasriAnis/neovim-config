@@ -65,6 +65,21 @@ Project-specific flags go in a `.clangd` file in the project root.
 | `:Markview toggle` | Turn rendering on/off for this buffer |
 | `:Markview splitToggle` | Raw text on one side, rendered preview on the other |
 
+## Compiling (like Emacs' `M-x compile`)
+
+Works from any file in the project. The command runs in the project root and its output opens below. Your files are saved first.
+
+| Key | Action |
+|---|---|
+| `<Space>mm` | Type a command to run. The project's last one is filled in (at first `make` or `cargo build`) |
+| `<Space>mr` | Run the last command again without asking |
+| `<Space>mk` | Stop it |
+| `<Space>mo` | Open the output (also while it's still running) |
+| `Enter` in the output | Jump to the file and line of that error |
+| `]q` / `[q` | Next / previous error, from any window |
+
+The first error is already selected, so use `Enter` (or `:cc`) for it; `]q` goes to the second. Errors written as `file:line:col` are clickable for any command. For programs that keep running, like `make qemu`, use the terminal (`Ctrl-/`).
+
 ## Other tools
 
 - **vim-dispatch**: `:Make` runs `makeprg` in the background and puts errors in the quickfix list (`<Space>xQ`). `:Dispatch <cmd>` runs any command the same way, e.g. `:Dispatch cargo test`. `:Start <cmd>` runs it in a new terminal window.

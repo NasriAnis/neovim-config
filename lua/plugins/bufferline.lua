@@ -32,7 +32,8 @@ return {
       callback = function()
         -- scheduled: during BufDelete the buffer is still listed
         vim.schedule(function()
-          local status = has_file_buffer() and 2 or 0
+          -- the full-screen terminals have their own bar (termdeck.nvim)
+          local status = has_file_buffer() and not vim.t.termdeck and 2 or 0
           if vim.o.showtabline ~= status then
             vim.o.showtabline = status
           end

@@ -33,6 +33,7 @@ These docs explain how to *use* it day to day.
 | `<Space>s` | **s**earch (grep, symbols, keymaps, help, …) |
 | `<Space>c` | **c**ode (LSP actions, format, rename, Mason) |
 | `<Space>g` | **g**it (`gh` = hunks, `gv` = diffview) |
+| `<Space>m` | **m**ake / compile, see [languages.md](languages.md) |
 | `<Space>x` | diagnostics / quickfi**x** (Trouble) |
 | `<Space>b` | **b**uffers |
 | `<Space>w` | **w**indows |
