@@ -34,6 +34,7 @@ These docs explain how to *use* it day to day.
 | `<Space>c` | **c**ode (LSP actions, format, rename, Mason) |
 | `<Space>g` | **g**it (`gh` = hunks, `gv` = diffview) |
 | `<Space>m` | **m**ake / compile, see [languages.md](languages.md) |
+| `<Space>t` | **t**erminals, see [navigation-search.md](navigation-search.md#terminals) |
 | `<Space>x` | diagnostics / quickfi**x** (Trouble) |
 | `<Space>b` | **b**uffers |
 | `<Space>w` | **w**indows |
