@@ -74,7 +74,7 @@ opts = function(_, opts) table.insert(opts.ensure_installed, "zig") end
 
 ### My own plugins
 `termdeck.nvim` (terminals), `themepick.nvim` (theme list) and `recompile.nvim` (`<Space>m` keys) are separate repos.
-With `dev = true`, lazy.nvim uses the copy in `~/projects`, and downloads it from GitHub when there is none. Edit and commit there; restart Neovim to see a change.
+With `dev = true`, lazy.nvim uses the copy in `~/Projects`, and the one from GitHub when that folder is missing. Edit and commit there; restart Neovim to see a change.
 
 ### Disable a plugin
 ```lua

@@ -30,8 +30,8 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
-  -- my own plugins (`dev = true`): used from ~/projects, or from GitHub when they aren't there
-  dev = { path = "~/projects", fallback = true },
+  -- my own plugins (`dev = true`): used from ~/Projects, or from GitHub when they aren't there
+  dev = { path = "~/Projects", fallback = true },
   install = { colorscheme = { "tokyonight", "habamax" } },
   checker = {
     enabled = true, -- check for plugin updates periodically
