@@ -20,6 +20,7 @@ lua/plugins/                one file per plugin (or group); every file here is l
   colorscheme.lua           installed themes + default (vscode)
   git.lua                   Neogit, Diffview, gitsigns blame
   lsp-config.lua            LSP options: diagnostics, inlay hints, extra servers
+  lualine.lua               status line: no clock
   markview.lua              Markdown rendering
   neo-tree.lua              file tree: git letters, indent guides, which files to hide
   rustaceanvim.lua          Rust preferences on top of the rust extra
